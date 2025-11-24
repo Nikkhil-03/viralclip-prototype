@@ -1,0 +1,247 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ViralClip — Dark Prototype</title>
+  <style>
+    :root{
+      --bg:#0b0b0f;
+      --card:#0f1115;
+      --muted:#9aa3b2;
+      --accent:#7c5cff;
+      --neon:#00e6a8;
+      --glass: rgba(255,255,255,0.03);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%; margin:0; background:linear-gradient(180deg,#07070a 0%, #0b0b0f 100%); color:#e6eef6;}
+    .wrap{max-width:980px;margin:28px auto;padding:20px;}
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 6px 20px rgba(0,0,0,0.6)}
+    h1{font-size:20px;margin:0;display:flex;align-items:center;gap:10px}
+    .logo{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#00d2ff);display:inline-block;box-shadow:0 6px 18px rgba(124,92,255,0.18),0 1px 0 #000 inset}
+    .meta{font-size:13px;color:var(--muted)}
+    main{display:grid;grid-template-columns:260px 1fr;gap:18px;margin-top:18px}
+    nav{background:var(--card);padding:12px;border-radius:12px;}
+    .nav-btn{display:block;padding:10px 12px;border-radius:10px;color:var(--muted);text-decoration:none;margin-bottom:8px}
+    .nav-btn.active{background:linear-gradient(90deg, rgba(124,92,255,0.12), rgba(0,210,255,0.03));color:#fff; box-shadow: 0 6px 18px rgba(124,92,255,0.08);}
+    .card{background:var(--card);padding:14px;border-radius:12px;box-shadow: 0 8px 30px rgba(2,6,23,0.6);}
+    .upload-box{border:1px dashed rgba(255,255,255,0.04);padding:14px;border-radius:10px;text-align:center}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer;border:0}
+    .btn.neon{background:linear-gradient(90deg,var(--neon),#00d2ff);color:#020712;box-shadow:0 8px 30px rgba(0,230,168,0.12),0 1px 0 rgba(255,255,255,0.02) inset}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+    .grid-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .clip{border-radius:10px;overflow:hidden;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);cursor:pointer;position:relative}
+    .clip img{width:100%;height:150px;object-fit:cover;display:block}
+    .clip .meta{padding:10px;font-size:13px;color:var(--muted)}
+    .highlight{display:flex;gap:12px;align-items:center}
+    .highlight img{width:180px;height:110px;object-fit:cover;border-radius:8px}
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:12px}
+    .metric{background:linear-gradient(90deg, rgba(124,92,255,0.06), rgba(0,210,255,0.02));padding:10px;border-radius:10px;text-align:center}
+    .invite{display:flex;gap:8px;align-items:center}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-size:13px}
+    /* small */
+    @media(max-width:880px){main{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="logo"></div>
+        <div>
+          <h1>ViralClip <span style="font-size:12px;color:var(--muted);margin-left:6px">prototype</span></h1>
+          <div class="meta">Share clips • Invite teammates • Unlock overlays</div>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div class="meta">North Star</div>
+        <div class="metric" id="dailyMetric"><strong style="font-size:18px" id="metricVal">5</strong><div style="font-size:12px;color:var(--muted)">Daily Shared Clips</div></div>
+      </div>
+    </header>
+
+    <main>
+      <nav class="card">
+        <a class="nav-btn active" id="navFeed" onclick="show('feed')">Feed</a>
+        <a class="nav-btn" id="navUpload" onclick="show('upload')">Upload</a>
+        <a class="nav-btn" id="navInvite" onclick="show('invite')">Invite</a>
+        <a class="nav-btn" id="navRewards" onclick="show('rewards')">Rewards</a>
+        <div style="margin-top:14px;color:var(--muted);font-size:13px">
+          Metric to track: <div class="pill">Daily Shared Clips</div>
+        </div>
+      </nav>
+
+      <section>
+        <!-- FEED -->
+        <div id="feed" class="card view">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <div>
+              <div style="font-size:14px;color:var(--muted)">For you</div>
+              <div style="font-size:18px;font-weight:700">Trending clips</div>
+            </div>
+            <div>
+              <button class="btn neon" onclick="simulateUpload()">Upload Clip</button>
+              <button class="btn ghost" onclick="alert('Creator Studio (demo)')">Creator Studio</button>
+            </div>
+          </div>
+
+          <div class="grid-two">
+            <div class="clip" onclick="openClip(1)">
+              <img src="/mnt/data/72fd0039-98f0-4f59-a378-1c9f20303675.png" alt="clip">
+              <div class="meta"><strong>Clutch 3v1</strong><div class="meta">by NovaPro • 12 shares</div></div>
+            </div>
+            <div class="clip" onclick="openClip(2)">
+              <img src="/mnt/data/72fd0039-98f0-4f59-a378-1c9f20303675.png" alt="clip">
+              <div class="meta"><strong>Epic Snipe</strong><div class="meta">by Zyra • 8 shares</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- UPLOAD -->
+        <div id="upload" class="card view" style="display:none">
+          <div style="font-size:18px;font-weight:700;margin-bottom:6px">Upload clip</div>
+          <div style="color:var(--muted);font-size:13px;margin-bottom:12px">Quick upload + AI auto-highlight. (Demo uses sample thumbnail.)</div>
+          <div class="upload-box">
+            <div style="margin-bottom:10px;color:var(--muted)">Drag & drop a clip or choose a file</div>
+            <input type="file" id="fileInput" style="background:transparent;color:#fff"/>
+            <div style="margin-top:12px">
+              <button class="btn neon" onclick="handleUpload()">Upload & Generate Highlight</button>
+            </div>
+            <div style="margin-top:10px;color:var(--muted);font-size:13px">Monetisation: premium overlays, faster AI generation (subscription)</div>
+          </div>
+        </div>
+
+        <!-- INVITE -->
+        <div id="invite" class="card view" style="display:none">
+          <div style="font-size:18px;font-weight:700">Invite teammates</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">Invite friends and get rewards when they create clips.</div>
+          <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+            <input id="inviteInput" placeholder="email or phone" style="flex:1;padding:10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:#e6eef6"/>
+            <button class="btn ghost" onclick="sendInvite()">Send</button>
+          </div>
+          <div style="margin-top:12px;color:var(--muted);font-size:13px">Retention: invited friends appear in a mini-lobby for quick team formation.</div>
+        </div>
+
+        <!-- REWARDS -->
+        <div id="rewards" class="card view" style="display:none">
+          <div style="font-size:18px;font-weight:700">Rewards</div>
+          <div style="margin-top:12px;color:var(--muted)">Earn XP, free overlays and promo credits for invites and shares.</div>
+          <div style="margin-top:12px">
+            <div style="display:flex;gap:10px;align-items:center">
+              <div style="padding:12px;border-radius:10px;background:linear-gradient(90deg, rgba(124,92,255,0.08), rgba(0,210,255,0.02))">
+                <strong id="xp">100 XP</strong><div style="font-size:12px;color:var(--muted)">Next: 200 XP</div>
+              </div>
+              <div>
+                <div style="font-weight:600">Free overlay trial</div>
+                <div style="color:var(--muted);font-size:13px">Redeem for 7 days of premium overlays.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CLIP DETAIL / HIGHLIGHT (hidden area) -->
+        <div id="detail" class="card view" style="display:none">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="display:flex;gap:12px;align-items:center">
+              <img id="detailThumb" src="/mnt/data/72fd0039-98f0-4f59-a378-1c9f20303675.png" style="width:180px;height:110px;border-radius:8px;object-fit:cover"/>
+              <div>
+                <div style="font-size:18px;font-weight:700" id="detailTitle">My Clip</div>
+                <div style="color:var(--muted);font-size:13px" id="detailUser">by You • 0 shares</div>
+                <div style="margin-top:8px;color:var(--muted);font-size:13px">AI Auto-Highlight ready. Edit or accept to share.</div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <button class="btn neon" onclick="generateHighlight()">Generate Highlight</button>
+              <button class="btn ghost" onclick="applyOverlay()">Apply Overlay</button>
+            </div>
+          </div>
+
+          <div id="shareArea" style="margin-top:12px;display:none">
+            <div style="font-weight:600">Share</div>
+            <div style="margin-top:8px">
+              <button class="btn neon" onclick="share('Instagram')">Instagram</button>
+              <button class="btn ghost" onclick="share('TikTok')">TikTok</button>
+              <button class="btn ghost" onclick="share('WhatsApp')">WhatsApp</button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;max-width:980px;margin:14px auto 0;color:var(--muted)">
+        <div>Prototype • ViralClip — Dark Mode</div>
+        <div style="font-size:13px">Metric: <strong id="metricName">Daily Shared Clips</strong></div>
+      </div>
+    </footer>
+  </div>
+
+<script>
+  // Simple view router
+  function show(id){
+    document.querySelectorAll('.view').forEach(el=> el.style.display='none');
+    document.getElementById(id).style.display='block';
+    document.querySelectorAll('.nav-btn').forEach(n=> n.classList.remove('active'));
+    if(id==='feed') document.getElementById('navFeed').classList.add('active');
+    if(id==='upload') document.getElementById('navUpload').classList.add('active');
+    if(id==='invite') document.getElementById('navInvite').classList.add('active');
+    if(id==='rewards') document.getElementById('navRewards').classList.add('active');
+  }
+
+  // metrics & state
+  let dailyShared = 5;
+  function updateMetric(){
+    document.getElementById('metricVal').innerText = dailyShared;
+  }
+
+  function openClip(id){
+    // set clip details (demo uses static data)
+    document.getElementById('detailTitle').innerText = id===1? 'Clutch 3v1':'Epic Snipe';
+    document.getElementById('detailUser').innerText = id===1? 'by NovaPro • 12 shares':'by Zyra • 8 shares';
+    show('detail');
+  }
+
+  function simulateUpload(){
+    // create a new clip quickly and open detail
+    document.getElementById('detailTitle').innerText = 'My Clip #' + Math.floor(Math.random()*900+100);
+    document.getElementById('detailUser').innerText = 'by You • 0 shares';
+    show('detail');
+  }
+
+  function handleUpload(){
+    // pretend we uploaded and generated highlight
+    simulateUpload();
+    alert('Uploaded. Now generate highlight.');
+  }
+
+  function generateHighlight(){
+    // simulate AI processing
+    alert('AI highlight generated (demo). Ready to share.');
+    document.getElementById('shareArea').style.display='block';
+  }
+
+  function applyOverlay(){
+    alert('Applied premium overlay (demo). Upgrade for full effects.');
+  }
+
+  function share(platform){
+    dailyShared += 1;
+    updateMetric();
+    alert('Shared on ' + platform + '. New daily shared clips: ' + dailyShared + '\\n(Invite CTA will appear on public shares.)');
+    // show small reward
+    document.getElementById('xp').innerText = (100 + dailyShared*5) + ' XP';
+  }
+
+  function sendInvite(){
+    const v = document.getElementById('inviteInput').value || 'friend@example.com';
+    alert('Invite sent to ' + v + '\\n(When they create 3 clips you get rewards.)');
+    // show reward popup
+    setTimeout(()=>{ alert('Reward unlocked: 7-day overlay trial (demo)'); }, 800);
+  }
+
+  // Init
+  updateMetric();
+</script>
+</body>
+</html>
